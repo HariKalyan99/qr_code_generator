@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
-import { QRCode, Input, Button, Space, message } from 'antd';
+import { QRCode, Input, Button, Space, message, Tooltip, Typography, Divider } from 'antd';
 import { base64VarthanaSvg } from '../../utils/assetMapper/assetData';
+
+const { Paragraph, Text } = Typography;
 
 const QRCodeGenerator = () => {
   const [value, setValue] = useState('https://customer.varthana.com/');
@@ -33,7 +35,6 @@ const QRCodeGenerator = () => {
 
     const imageData = canvas.toDataURL('image/png');
 
-    // Create a simple PDF using a new window and native APIs
     const win = window.open('', '_blank');
     if (win) {
       win.document.write(`
@@ -61,13 +62,27 @@ const QRCodeGenerator = () => {
         width: '100%',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
         alignItems: 'center',
         gap: 24,
-        padding: 20,
         background: '#f0f2f5',
+        paddingTop: 20,
       }}
     >
+      {/* Always visible tooltip content */}
+      <div style={{ maxWidth: 800, background: '#fff', padding: 16, borderRadius: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
+        <Text strong>Example QR Code URLs:</Text>
+        <Paragraph copyable>http://customer-qa.varthana.com/?li=stblr1349e&lt=s&ref=gtr</Paragraph>
+        <Paragraph copyable>http://customer-qa.varthana.com/?li=tlS18AGR-AGR-003500&lt=t&ref=fal</Paragraph>
+        <Divider style={{ margin: '8px 0' }} />
+        <Paragraph>
+          <Text code>li</Text> → Loan ID (<Text italic>prefix defines type</Text>) <br />
+          <Text code>st...</Text> → Student Loan <br />
+          <Text code>tl...</Text> → Trust/School Loan <br />
+          <Text code>lt</Text> → Loan type (<Text code>s</Text> for Student, <Text code>t</Text> for Trust/School) <br />
+          <Text code>ref</Text> → Department (optional for current logic)
+        </Paragraph>
+      </div>
+
       <Input
         value={value}
         onChange={(e) => setValue(e.target.value)}
